@@ -271,6 +271,8 @@ return `<div class="h2">Тест-драйв своих желаний</div>
 <p class="intro">Желания часто выглядят привлекательными только на расстоянии. Иногда мы хотим не саму цель, а то ощущение, которое она нам даст.</p>
 ${box(`<div class="hint" style="margin:0">Материальное легко примерить: сесть в автомобиль в автосалоне, записаться на просмотр квартиры, потрогать и померить вещь в магазине. Нематериальное – прожить заранее: распределить своё время так, как будто бизнес или отношения у тебя уже есть.</div>`,'Как тестировать')}
 ${ws.length?ws.map(([w,i])=>box(`<div class="wt ${w.keep===false?'cut':''}">${esc(w.t)}</div>
+${Q('Если никто никогда не узнает, что у меня это есть, мне это всё равно нужно?')}
+<div class="tog" style="margin-bottom:4px"><button class="chip ${w.alone===true?'on':''}" data-alone="${i}" data-v="1">Да, нужно</button><button class="chip off ${w.alone===false?'on':''}" data-alone="${i}" data-v="0">Нет</button></div>
 ${Q('Как я это протестирую и что поняла?')}${ta('wishes.'+i+'.test','Сходила, примерила, прожила неделю как будто…')}
 <div class="tog"><button class="chip ${w.keep===true?'on':''}" data-keep="${i}" data-v="1">Оставляю</button><button class="chip off ${w.keep===false?'on':''}" data-keep="${i}" data-v="0">Вычёркиваю</button></div>`)).join('')
 :box(`<p class="empty">Сначала выпиши свои желания на шаге 3.</p><button class="add" data-go="2">← Перейти к шагу 3</button>`)}
@@ -385,6 +387,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.go!==undefined){cur=+d.go;drawStep()}
  else if(d.add!==undefined){st.wishes.push({t:'',test:'',keep:null});save();drawStep(1);const ins=stepEl.querySelectorAll('#wl input');ins[ins.length-1].focus()}
  else if(d.del!==undefined){st.wishes.splice(+d.del,1);if(!st.wishes.length)st.wishes.push({t:'',test:'',keep:null});save();drawStep(1)}
+ else if(d.alone!==undefined){const w=st.wishes[+d.alone],v=d.v=='1';w.alone=w.alone===v?null:v;save();drawStep(1)}
  else if(d.keep!==undefined){const w=st.wishes[+d.keep],v=d.v=='1';w.keep=w.keep===v?null:v;save();drawStep(1)}
  else if(d.print!==undefined){try{window.print()}catch(err){toast('Печать недоступна, скопируй текст')}}
  else if(d.copy!==undefined){navigator.clipboard?.writeText(plain()).then(()=>toast('Скопировано'),()=>toast('Не получилось скопировать'))}
